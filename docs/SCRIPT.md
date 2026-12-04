@@ -1,0 +1,65 @@
+# Writing story scripts (`.vn` files)
+
+One chapter is one `.vn` text file. Each line is either dialogue, narration or an `@command`.
+
+```text
+# Lines starting with # are comments.
+
+@bg kanade_room_night          # background → content/backgrounds/kanade_room_night.png (.jpg/.webp also fine)
+@bgm night_quiet               # looping music → content/bgm/night_quiet.mp3 (.m4a/.wav also fine)
+@show kanade center normal     # character, position, expression
+
+> 25:00. The monitor is the only light.        # narration (no name box)
+Kanade: The bridge still isn't right.            # dialogue
+Kanade [serious]: If I move this chord...       # dialogue + change Kanade's expression
+Mizuki: WAIT. {big}                              # bigger text  ({small} for quiet lines)
+```
+
+## Commands
+
+| Command | What it does |
+|---|---|
+| `@bg name` / `@bg none` | Change the background. |
+| `@bgm name` / `@bgm stop` | Play or stop looping music. |
+| `@se name` | Play a sound effect once (`content/se/name.mp3`). |
+| `@show char pos [expr]` | Show a character. Positions: `farleft left center right farright`. |
+| `@expr char expr` | Change a character's expression. |
+| `@move char pos` | Move a character that is on screen. |
+| `@hide char` / `@hide all` | Remove one character, or everyone. |
+| `@wait 800` | Pause (milliseconds) with the text box hidden. |
+| `@label name` | A place to jump to. |
+| `@jump name` | Go to a label. |
+| `@choice` + `- Text -> label` lines | Show choices. Add `[flag=value]` to remember the choice. |
+| `@set flag=value` | Remember something. Flags carry over into later chapters. |
+| `@if flag==value -> label` | Jump if a flag matches (`!=` also works). |
+| `@ending id Title text` | End the chapter with a named ending (shown in Story select). |
+| `@end` | End the chapter. |
+
+### Choices and routes
+
+```text
+@choice
+- Ask Mafuyu directly -> ask [route=honest]
+- Finish the song first -> build [route=surprise]
+
+@label ask
+Kanade: We should ask her.
+@jump after
+
+@label build
+Kanade: Let's finish it first.
+
+@label after
+```
+
+In a later chapter:
+
+```text
+@if route==surprise -> surprise_route
+```
+
+## Testing your scripts
+
+From `app/`: `npm run test-story`. It plays every chapter through every choice and reports
+typos (unknown labels, unknown commands, characters missing from `characters.json`).
+GitHub Actions runs the same check before building the IPA.

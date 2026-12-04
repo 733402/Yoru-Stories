@@ -1,0 +1,95 @@
+# Untitled Lullaby — Chapter 2: The Melody in the Empty SEKAI
+
+@bg kanade_room_night
+@bgm night_quiet
+@show kanade center normal
+
+> Three days later.
+Kanade [serious]: Bar nine... the melody goes up here, but it never comes back down.
+Kanade: It just stops. Like someone cut the tape.
+> She plays the phrase again, then again.
+> On the fourth time, her phone screen lights up by itself.
+@se sekai_shimmer
+> "Untitled" — playing.
+
+@hide all
+@bg empty_sekai
+@bgm empty_sekai
+> A white, hollow world. Wind without sound.
+> The Empty SEKAI.
+@show kanade left surprised
+@show miku right normal
+Miku: ...Kanade.
+Kanade: Miku. I didn't mean to come here. The song just started.
+Miku: You were playing it, weren't you? The melody.
+Kanade [surprised]: You know it?
+Miku: It's been echoing here for days.
+Miku: Very quietly. Under everything. Like someone humming in the next room.
+Miku [sad]: It's Mafuyu's.
+Kanade: She said she doesn't remember it.
+Miku: She doesn't remember a lot of things she used to like.
+Miku: But the SEKAI does. Feelings that are thrown away still land somewhere.
+
+> Miku closes her eyes and hums.
+> It's the same melody — and then it goes further.
+> Two more bars. Gentle, like a hand on someone's hair.
+> Then it stops at exactly the same place.
+Kanade: It ends there here too...
+Miku: Because she never finished it. Not because she couldn't.
+Miku: Because someone told her it was a waste of time.
+
+Kanade [sad]: ...
+Kanade: Miku. If I finish it for her... would that help? Or would it be taking it from her?
+Miku: I don't know.
+Miku [normal]: I only know that she'll have to choose to hear it.
+
+@show mizuki center normal
+@se footsteps
+Mizuki: Found you~. Ah — sorry, Miku. I followed the song.
+Mizuki [smile]: Ena's on her way too. She says she's "definitely not worried."
+@show ena farright normal
+Ena [angry]: I said I was *curious.* There's a difference.
+Ena [normal]: ...So? What is this melody?
+Kanade: It's Yuki's. From a long time ago, I think.
+Ena: Then what are we doing here talking about it without her?
+Mizuki [sad]: She has a point...
+Mizuki: But if we just ask, she'll say "I don't know" and that'll be the end.
+
+> Everyone looks at Kanade.
+Kanade: ...
+
+@choice
+- "Let's ask Mafuyu directly. Tonight." -> ask [route=honest]
+- "Let's finish the song first, then let her hear it." -> build [route=surprise]
+
+@label ask
+Kanade [serious]: We should ask her. Properly. Not as Yuki — as Mafuyu.
+Ena: You're sure? She might shut down completely.
+Kanade: Then we wait until she doesn't.
+Kanade: I don't want to make a song *about* her without her.
+Mizuki [smile]: ...Okay. Then I'll set up a call where she can't escape by "having homework."
+Ena: Mizuki, that sounds like a kidnapping.
+Mizuki [wink]: A *friendly* one.
+@jump end2
+
+@label build
+Kanade: If we ask now, she'll say it's nothing. She always does.
+Kanade: But if she hears it finished... maybe she'll recognize it before she can decide not to.
+Ena: That's a gamble.
+Ena [sad]: ...But I get it. Sometimes you only know what you wanted once someone shows it to you.
+Mizuki: Then I'll make the video. Something soft. Like 4 a.m. light.
+Ena [normal]: I'll draw something. Don't expect it to be cheerful.
+Kanade [smile]: It doesn't have to be cheerful. It just has to be hers.
+@jump end2
+
+@label end2
+@hide ena
+@hide mizuki
+@move miku center
+Miku: Kanade.
+Miku: Whatever you choose, make sure the song has an ending this time.
+Kanade: ...I will.
+
+@wait 800
+> — Chapter 2 End —
+@end

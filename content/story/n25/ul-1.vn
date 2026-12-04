@@ -1,0 +1,89 @@
+# Untitled Lullaby — Chapter 1: A File That Shouldn't Exist
+# Format reference: docs/SCRIPT.md
+
+@bg kanade_room_night
+@bgm night_quiet
+
+> 24:58. The only light in the room comes from the monitor.
+@show kanade center normal
+Kanade: ...The bridge still isn't right.
+Kanade [serious]: If I move the chord here... no. That makes it sound like it's giving up.
+> She checks the clock in the corner of the screen.
+Kanade [normal]: Almost time.
+
+@se call_join
+@bg nightcord_call
+> 25:00 — Nightcord.
+Mizuki: Amia, logging in~! Did everyone survive today?
+Ena: Barely. My art teacher spent twenty minutes on my "lack of confidence in line weight."
+Ena: Who even says that to a person.
+Mizuki: Ooh, harsh. Want me to edit a cat face onto his reference photos?
+Ena: ...Don't tempt me.
+Kanade: Good evening, everyone. Yuki?
+Mafuyu: I'm here. Sorry. I was finishing the lyrics for the second verse.
+Mafuyu: I'll send them now.
+
+@se notify
+> A file appears in the shared folder.
+> Not a text file. An audio file.
+> "voice_memo_0412.m4a" — 0:47.
+Mizuki: Ehh? Yuki, that's not lyrics, that's a voice memo.
+Mafuyu: ...
+Mafuyu: That was a mistake. Please delete it.
+Ena: It's fine, nobody opened i—
+Kanade: ...I already did. I'm sorry. I thought it was a demo.
+
+> For forty-seven seconds, there had been humming.
+> Quiet. Unsteady. As if the person humming didn't want to be heard, even by themselves.
+> A melody Kanade had never written.
+
+Kanade: Yuki... did you write this?
+Mafuyu: No.
+Mafuyu: I don't know what it is. I recorded it without noticing.
+Mafuyu: I don't remember humming anything.
+Ena: That's... kind of creepy, Yuki.
+Mizuki: Or kind of amazing? It's pretty. It sounds like a lullaby.
+Mafuyu: Please delete it, K.
+
+@choice
+- Delete it like she asked -> delete
+- Ask if you can keep listening -> keep [kept_memo=yes]
+
+@label delete
+Kanade: ...Okay. I'll delete it.
+> Her cursor hovers over the file for a long time.
+> The melody keeps playing in her head anyway.
+@set kept_memo=no
+@jump after
+
+@label keep
+Kanade: Yuki. Could I... keep it? Just for a little while.
+Mafuyu: Why?
+Kanade: Because I think whoever was humming wanted to say something.
+Kanade: And I want to hear it properly.
+Mafuyu: ...
+Mafuyu: Do what you want.
+Mizuki: (That's Yuki for "okay," right?)
+Ena: (I genuinely can't tell anymore.)
+@jump after
+
+@label after
+Mafuyu: Here are the real lyrics. I'm logging off early tonight.
+@se call_leave
+> Yuki has left the call.
+Ena: ...She's never left early before.
+Mizuki: Yeah.
+Mizuki [sad]: K. That memo... it was recorded at 4:12 in the morning. Look at the file name.
+Kanade [surprised]: ...
+Kanade: She doesn't sleep at that hour either.
+
+@bg kanade_room_night
+@show kanade center sad
+> After the call ends, the room is quiet again.
+> But the melody won't stop playing in her head.
+Kanade: I'll make a song that saves you, Mafuyu.
+Kanade [serious]: Even if you're the one who forgot how it goes.
+
+@wait 800
+> — Chapter 1 End —
+@end

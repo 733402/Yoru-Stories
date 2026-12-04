@@ -1,0 +1,13 @@
+node_modules/
+.env
+.expo/
+dist/
+web-build/
+app/ios/
+app/android/
+app/build/
+app/Payload/
+*.ipa
+.DS_Store
+# runtime scripts are downloaded on the VPS (see server/scripts/fetch-live2d-runtime.js)
+content/runtime/

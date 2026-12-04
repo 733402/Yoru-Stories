@@ -1,0 +1,99 @@
+# Untitled Lullaby — Chapter 3: Lullaby
+# Branches on the "route" flag chosen in Chapter 2 and the "kept_memo" flag from Chapter 1.
+
+@if route==surprise -> surprise
+
+# ---------------------------------------------------------------- honest route
+@bg nightcord_call
+@bgm night_quiet
+@se call_join
+> 25:00 — Nightcord. Everyone joined five minutes early.
+Mafuyu: ...You're all here already.
+Mizuki: Yup! It's a very special meeting today. Agenda item one: you.
+Mafuyu: I don't understand.
+Kanade: Mafuyu. The melody in the voice memo.
+Kanade: I went to the SEKAI. Miku knows it. She said it's yours — from before.
+Mafuyu: ...
+Ena: You don't have to say anything. But we're not going to pretend we didn't hear it.
+
+@if kept_memo==yes -> honest_kept
+Kanade: I deleted the file like you asked. But I couldn't forget it.
+Kanade: So I wrote it down from memory. I hope that's okay.
+@jump honest_play
+@label honest_kept
+Kanade: I kept the file. I'm sorry — and also, I'm not sorry. It was too important to throw away.
+@label honest_play
+
+> Kanade plays the eight bars that exist.
+> Then she stops exactly where the memo stopped.
+Mafuyu: ...Why did you stop?
+Kanade: Because the rest isn't mine to write.
+Kanade: What comes after this, Mafuyu?
+
+> A long silence on the line.
+> Then, so faintly the mic almost doesn't catch it —
+> humming.
+> Two bars. Then two more. Unsteady. Then not.
+Mizuki [sad]: (...Oh.)
+Ena [sad]: (She's...)
+> The melody comes down at last, and rests.
+
+Mafuyu: My mother used to... no.
+Mafuyu: When I was small, I made it up. For a stuffed rabbit that couldn't sleep.
+Mafuyu: I was told it was childish. So I stopped.
+Mafuyu: I didn't think I still had it.
+Kanade: You did. You always did.
+Mafuyu: ...K. Can we put it in the song? The ending, I mean.
+Kanade [smile]: Yes. Of course.
+Ena [smile]: I'll draw the rabbit. Don't laugh.
+Mizuki [smile]: I would never. ...I'm going to cry a little, though.
+
+@ending honest Lullaby, Finished
+@end
+
+# ---------------------------------------------------------------- surprise route
+@label surprise
+@bg kanade_room_night
+@bgm night_quiet
+@show kanade center serious
+> Four nights without proper sleep.
+> Kanade, Ena and Mizuki finished it: a full song, built around eight bars of humming.
+Kanade: The ending... I wrote three versions. None of them sound like her.
+Kanade [sad]: I guess that's what Miku meant.
+@hide kanade
+
+@bg nightcord_call
+@se call_join
+> 25:00 — Nightcord.
+Mizuki: Yuki! We have a new song. Can you listen before we upload?
+Mafuyu: Sure.
+> The song plays.
+> The verse. The chorus. The melody from the memo, carried by piano.
+> Then Kanade's ending.
+> Silence on the line.
+
+Mafuyu: ...That melody. Where is it from?
+Ena [surprised]: Yuki... you don't recognize it?
+Mafuyu: It's familiar. Like a word I can't remember.
+Mafuyu: The ending is wrong, though.
+Kanade: ...I know.
+Mafuyu: It goes like —
+> She hums two notes, and stops herself.
+Mafuyu: ...I don't know. Sorry. I'm tired.
+Mafuyu: It's a good song, K. Please upload it.
+
+@se call_leave
+> Yuki has left the call.
+Mizuki [sad]: She almost had it.
+Ena [sad]: Two notes. That's more than nothing.
+Kanade: It's more than nothing.
+
+@if kept_memo==yes -> surprise_kept
+@jump surprise_end
+@label surprise_kept
+Kanade: I'll keep the memo. And the two notes.
+Kanade: Someday she'll hum the rest. And I'll be ready.
+@label surprise_end
+
+@ending surprise Still Untitled
+@end

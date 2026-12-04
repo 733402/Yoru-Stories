@@ -1,0 +1,58 @@
+{
+  "characters": {
+    "kanade": {
+      "name": "Kanade",
+      "color": "#c9a0dc",
+      "sprites": {
+        "normal": "chars/kanade/normal.png",
+        "smile": "chars/kanade/smile.png",
+        "sad": "chars/kanade/sad.png",
+        "surprised": "chars/kanade/surprised.png",
+        "serious": "chars/kanade/serious.png"
+      }
+    },
+    "mafuyu": {
+      "name": "Mafuyu",
+      "color": "#8f8fd6",
+      "sprites": {
+        "normal": "chars/mafuyu/normal.png",
+        "smile": "chars/mafuyu/smile.png",
+        "blank": "chars/mafuyu/blank.png",
+        "sad": "chars/mafuyu/sad.png",
+        "surprised": "chars/mafuyu/surprised.png"
+      }
+    },
+    "ena": {
+      "name": "Ena",
+      "color": "#d8b08c",
+      "sprites": {
+        "normal": "chars/ena/normal.png",
+        "smile": "chars/ena/smile.png",
+        "angry": "chars/ena/angry.png",
+        "sad": "chars/ena/sad.png",
+        "surprised": "chars/ena/surprised.png"
+      }
+    },
+    "mizuki": {
+      "name": "Mizuki",
+      "color": "#e3a6c8",
+      "sprites": {
+        "normal": "chars/mizuki/normal.png",
+        "smile": "chars/mizuki/smile.png",
+        "wink": "chars/mizuki/wink.png",
+        "sad": "chars/mizuki/sad.png",
+        "surprised": "chars/mizuki/surprised.png"
+      }
+    },
+    "miku": {
+      "name": "Miku",
+      "color": "#7fa7c9",
+      "sprites": {
+        "normal": "chars/miku/normal.png",
+        "smile": "chars/miku/smile.png",
+        "sad": "chars/miku/sad.png"
+      },
+      "live2d_example_comment": "To use a Live2D model instead of PNGs, add a \"live2d\" block like the one in docs/CONTENT.md"
+    }
+  }
+}
