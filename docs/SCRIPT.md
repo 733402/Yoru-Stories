@@ -15,11 +15,36 @@ Kanade [serious]: If I move this chord...       # dialogue + change Kanade's exp
 Mizuki: WAIT. {big}                              # bigger text  ({small} for quiet lines)
 ```
 
+## Images
+
+There are four ways to put images in a story:
+
+| You want… | Use | Files go in |
+|---|---|---|
+| A background behind characters | `@bg classroom` | `content/backgrounds/` |
+| A picture in the scene while people keep talking | `@image phone_screen` (add `left`, `right`, `top` or `full`) | `content/images/` |
+| A finished scene image that fills the screen, tap to continue | `@panel episode-1/001.png` | `content/panels/` |
+| A whole chapter made only of images | `"panels": "panels/episode-1/"` in series.json | `content/panels/episode-1/` |
+
+```text
+@bg kanade_room_night
+@show kanade center normal
+Kanade: Look at this.
+@image old_photo                 # framed picture in the middle
+Kanade: We took it the day we met.
+@image old_photo full            # the same picture filling the screen, text still on top
+Kanade: ...
+@image none                      # remove it
+```
+
+The extension (`.png`, `.jpg`, `.webp`) is optional.
+
 ## Commands
 
 | Command | What it does |
 |---|---|
 | `@bg name` / `@bg none` | Change the background. |
+| `@image name [center\|left\|right\|top\|full]` / `@image none` | Show a picture in the scene (a photo, a phone screen, a CG) while dialogue continues. Files go in `content/images/`. |
 | `@panel path.png` / `@panel none` | Show a full-screen finished scene image and wait for a tap (dialogue after it shows as a caption). |
 | `@bgm name` / `@bgm stop` | Play or stop looping music. |
 | `@se name` | Play a sound effect once (`content/se/name.mp3`). |

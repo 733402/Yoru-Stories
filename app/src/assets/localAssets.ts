@@ -55,16 +55,17 @@ export function assetUri(path: string | null | undefined): string | null {
 
 /**
  * Find an asset by short name. "kanade_room" in folder "backgrounds" matches
- * backgrounds/kanade_room.png, .jpg, .webp ... A key containing "/" or "." is used as a path.
+ * backgrounds/kanade_room.png, .jpg, .webp ... If not found there, the key is tried as a path from the content root.
  */
 export function resolveAsset(folder: string, key: string | null | undefined): string | null {
   if (!key) return null;
   const files = loadLocalManifest().files;
-  if (key.includes('.') && files[key]) return assetFile(key).uri;
-  const base = key.includes('/') ? key : `${folder}/${key}`;
-  if (files[base]) return assetFile(base).uri;
-  const prefix = `${base}.`;
-  for (const p in files) if (p.startsWith(prefix)) return assetFile(p).uri;
+  // Try "<folder>/<key>" first, then "<key>" as a path from the content root; with or without extension.
+  for (const base of [`${folder}/${key}`, key]) {
+    if (files[base]) return assetFile(base).uri;
+    const prefix = `${base}.`;
+    for (const p in files) if (p.startsWith(prefix)) return assetFile(p).uri;
+  }
   return null;
 }
 

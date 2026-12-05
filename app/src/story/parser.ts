@@ -1,5 +1,5 @@
 // Parser for the .vn story script format. See docs/SCRIPT.md for the full reference.
-import { Cmd, Position, POSITIONS, Script, TextSize } from './types';
+import { Cmd, IMAGE_POSITIONS, ImagePos, Position, POSITIONS, Script, TextSize } from './types';
 
 export class ScriptError extends Error {
   constructor(public file: string, public line: number, msg: string) {
@@ -61,6 +61,18 @@ export function parseScript(src: string, chapterId: string, file = chapterId): S
         case 'panel':
           cmds.push({ t: 'panel', line: n, key: arg && arg !== 'none' ? arg : null });
           break;
+        case 'image': {
+          if (!arg || arg === 'none') {
+            cmds.push({ t: 'image', line: n, key: null, pos: 'center' });
+            break;
+          }
+          // "@image path [position]" — the last word is a position if it is one, so paths may contain spaces.
+          const last = rest[rest.length - 1]?.toLowerCase();
+          const hasPos = rest.length > 1 && (IMAGE_POSITIONS as string[]).includes(last);
+          const key = hasPos ? arg.slice(0, arg.lastIndexOf(rest[rest.length - 1])).trim() : arg;
+          cmds.push({ t: 'image', line: n, key, pos: (hasPos ? last : 'center') as ImagePos });
+          break;
+        }
         case 'bg':
           cmds.push({ t: 'bg', line: n, key: arg && arg !== 'none' ? arg : null });
           break;

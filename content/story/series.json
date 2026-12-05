@@ -22,39 +22,6 @@
           ]
         }
       ]
-    },
-    {
-      "id": "n25-untitled-lullaby",
-      "title": "Untitled Lullaby",
-      "subtitle": "Nightcord at 25:00 — fan story",
-      "cover": "covers/untitled-lullaby.png",
-      "color": "#8a6fb3",
-      "chapters": [
-        {
-          "id": "ul-1",
-          "title": "Ch.1  A File That Shouldn't Exist",
-          "file": "story/n25/ul-1.vn",
-          "summary": "At 25:00, Yuki sends something by mistake."
-        },
-        {
-          "id": "ul-2",
-          "title": "Ch.2  The Melody in the Empty SEKAI",
-          "file": "story/n25/ul-2.vn",
-          "requires": [
-            "ul-1"
-          ],
-          "summary": "Kanade follows the melody somewhere no one should be."
-        },
-        {
-          "id": "ul-3",
-          "title": "Ch.3  Lullaby",
-          "file": "story/n25/ul-3.vn",
-          "requires": [
-            "ul-2"
-          ],
-          "summary": "The song needs an ending. So does the night."
-        }
-      ]
     }
   ]
 }

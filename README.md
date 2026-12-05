@@ -1,6 +1,6 @@
 # Yoru Stories
 
-A fan visual novel app for iPhone/iPad, built with Expo (React Native). It comes with *Untitled Lullaby*, a Nightcord at 25:00 fan story.
+A fan visual novel app for iPhone/iPad, built with Expo (React Native). Write stories as scripts, as image-only chapters, or a mix of both.
 
 - **Series → Chapters** story select, with locked chapters, endings and progress
 - **Choices and multiple endings**, with flags that carry across chapters

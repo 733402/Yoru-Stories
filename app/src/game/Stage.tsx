@@ -5,12 +5,13 @@ import React from 'react';
 import { StyleSheet, Text, View } from 'react-native';
 import { assetUri, resolveAsset } from '../assets/localAssets';
 import { Live2DLayer, usesLive2D } from '../live2d/Live2DLayer';
-import { CharacterDef, ShownChar } from '../story/types';
+import { CharacterDef, ImagePos, ShownChar } from '../story/types';
 import { C, POS_X } from '../ui/theme';
 
 interface Props {
   bg: string | null;
   panel: string | null;
+  image?: { key: string; pos: ImagePos } | null;
   chars: Record<string, ShownChar>;
   characters: Record<string, CharacterDef>;
   speakerId?: string;
@@ -23,7 +24,7 @@ function spriteUri(def: CharacterDef | undefined, expr: string): string | null {
   return assetUri(def.sprites[expr]) ?? assetUri(def.sprites.normal) ?? assetUri(Object.values(def.sprites)[0]);
 }
 
-export function Stage({ bg, panel, chars, characters, speakerId, width, height }: Props) {
+export function Stage({ bg, panel, image, chars, characters, speakerId, width, height }: Props) {
   const bgUri = resolveAsset('backgrounds', bg);
   const anyLive2D = Object.keys(chars).some((id) => usesLive2D(characters[id]));
   const spriteH = height * 0.92;
@@ -63,6 +64,8 @@ export function Stage({ bg, panel, chars, characters, speakerId, width, height }
         );
       })}
 
+      {image && <SceneImage image={image} width={width} height={height} />}
+
       {panel && (
         <View style={[StyleSheet.absoluteFill, styles.panelWrap]} pointerEvents="none">
           {resolveAsset('panels', panel) ? (
@@ -76,7 +79,33 @@ export function Stage({ bg, panel, chars, characters, speakerId, width, height }
   );
 }
 
+function SceneImage({ image, width, height }: { image: { key: string; pos: ImagePos }; width: number; height: number }) {
+  const uri = resolveAsset('images', image.key);
+  if (image.pos === 'full') {
+    return (
+      <View style={[StyleSheet.absoluteFill, styles.panelWrap]} pointerEvents="none">
+        {uri ? <Image source={{ uri }} style={StyleSheet.absoluteFill} contentFit="contain" transition={200} /> : <Text style={styles.bgName}>{image.key}</Text>}
+      </View>
+    );
+  }
+  // Framed picture above the text box.
+  const h = image.pos === 'top' ? height * 0.42 : height * 0.55;
+  const w = Math.min(width * 0.46, h * 1.6);
+  const left = image.pos === 'left' ? width * 0.06 : image.pos === 'right' ? width * 0.94 - w : (width - w) / 2;
+  const top = image.pos === 'top' ? height * 0.05 : height * 0.08;
+  return (
+    <View style={[styles.frame, { left, top, width: w, height: h }]} pointerEvents="none">
+      {uri ? (
+        <Image source={{ uri }} style={{ flex: 1 }} contentFit="contain" transition={200} />
+      ) : (
+        <View style={[styles.panelWrap, { flex: 1 }]}><Text style={styles.bgName}>{image.key}</Text></View>
+      )}
+    </View>
+  );
+}
+
 const styles = StyleSheet.create({
+  frame: { position: 'absolute', borderRadius: 10, overflow: 'hidden', borderWidth: 2, borderColor: '#ffffffcc', backgroundColor: '#000a', shadowColor: '#000', shadowOpacity: 0.5, shadowRadius: 12, shadowOffset: { width: 0, height: 4 } },
   panelWrap: { backgroundColor: '#000', alignItems: 'center', justifyContent: 'center' },
   bgPlaceholder: { backgroundColor: '#1a1530', alignItems: 'center', justifyContent: 'flex-start', paddingTop: 12 },
   bgName: { color: '#ffffff30', fontSize: 13, letterSpacing: 2 },

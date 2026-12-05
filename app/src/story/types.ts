@@ -3,12 +3,16 @@
 export type Position = 'farleft' | 'left' | 'center' | 'right' | 'farright';
 export const POSITIONS: Position[] = ['farleft', 'left', 'center', 'right', 'farright'];
 
+export type ImagePos = 'center' | 'left' | 'right' | 'top' | 'full';
+export const IMAGE_POSITIONS: ImagePos[] = ['center', 'left', 'right', 'top', 'full'];
+
 export type TextSize = 'small' | 'normal' | 'big';
 
 export type Cmd =
   | { t: 'say'; line: number; speaker?: string; expr?: string; text: string; size: TextSize }
   | { t: 'bg'; line: number; key: string | null }
   | { t: 'panel'; line: number; key: string | null }
+  | { t: 'image'; line: number; key: string | null; pos: ImagePos }
   | { t: 'bgm'; line: number; key: string | null }
   | { t: 'se'; line: number; key: string }
   | { t: 'show'; line: number; char: string; pos: Position; expr?: string }
@@ -94,6 +98,8 @@ export interface GameState {
   bg: string | null;
   /** full-screen story image (a finished scene, e.g. made in SEKAI-Stories) */
   panel: string | null;
+  /** picture shown inside the scene while dialogue continues */
+  image?: { key: string; pos: ImagePos } | null;
   bgm: string | null;
   chars: Record<string, ShownChar>;
   speaker?: string;

@@ -35,6 +35,7 @@ export function initialState(seriesId: string, chapterId: string, flags: Record<
     pc: -1,
     bg: null,
     panel: null,
+    image: null,
     bgm: null,
     chars: {},
     speaker: undefined,
@@ -94,6 +95,9 @@ function run(
       case 'bg':
         s.bg = c.key;
         s.panel = null;
+        break;
+      case 'image':
+        s.image = c.key ? { key: c.key, pos: c.pos } : null;
         break;
       case 'panel':
         s.panel = c.key;
