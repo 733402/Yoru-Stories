@@ -1,6 +1,9 @@
-# Runs MySQL + the server. Usage (from the server/ folder):
-#   cp .env.example .env   # fill in DB_PASSWORD, JWT_SECRET
-#   docker compose up -d
+# MySQL + the Yoru Stories server (+ Caddy for HTTPS if you set DOMAIN).
+# Easiest: run ./setup.sh once. It creates .env and starts everything.
+#
+#   docker compose up -d                      # http://YOUR-IP:8080
+#   docker compose --profile https up -d      # https://DOMAIN (needs DOMAIN in .env)
+#   docker compose logs -f server             # see logs
 services:
   db:
     image: mysql:8.4
@@ -8,14 +11,15 @@ services:
     environment:
       MYSQL_DATABASE: ${DB_NAME:-yoru}
       MYSQL_USER: ${DB_USER:-yoru}
-      MYSQL_PASSWORD: ${DB_PASSWORD}
+      MYSQL_PASSWORD: ${DB_PASSWORD:?Set DB_PASSWORD in .env}
       MYSQL_RANDOM_ROOT_PASSWORD: "yes"
     volumes:
       - db:/var/lib/mysql
     healthcheck:
-      test: ["CMD", "mysqladmin", "ping", "-h", "127.0.0.1"]
+      test: ["CMD-SHELL", "mysqladmin ping -h 127.0.0.1 -u$$MYSQL_USER -p$$MYSQL_PASSWORD --silent"]
       interval: 5s
-      retries: 30
+      timeout: 5s
+      retries: 40
 
   server:
     build: .
@@ -24,13 +28,33 @@ services:
     environment:
       DB_HOST: db
       DB_PORT: 3306
+      CONTENT_DIR: ../content
     ports:
-      - "8080:8080"
+      - "${SERVER_BIND:-0.0.0.0}:${PORT:-8080}:8080"
     volumes:
       - ../content:/app/content
     depends_on:
       db:
         condition: service_healthy
 
+  caddy:
+    image: caddy:2
+    profiles: ["https"]
+    restart: unless-stopped
+    environment:
+      DOMAIN: ${DOMAIN:-}
+    ports:
+      - "80:80"
+      - "443:443"
+      - "443:443/udp"
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data
+      - caddy_config:/config
+    depends_on:
+      - server
+
 volumes:
   db:
+  caddy_data:
+  caddy_config:

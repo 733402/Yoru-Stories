@@ -1,0 +1,5 @@
+# Used by docker compose when you set DOMAIN (automatic HTTPS from Let's Encrypt).
+{$DOMAIN} {
+	encode gzip
+	reverse_proxy server:8080
+}

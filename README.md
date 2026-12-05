@@ -109,3 +109,24 @@ The app uses native modules (WebView, audio, secure storage), so it won't run in
 
 This is unofficial fan work and not affiliated with SEGA, Colorful Palette or Crypton Future Media.
 The repository contains no game assets.
+
+### Already running nginx on the VPS?
+
+Set `SERVER_BIND=127.0.0.1` in `server/.env`, run `./setup.sh` again, and add a site to nginx:
+
+```nginx
+server {
+    listen 443 ssl;
+    server_name vn.example.com;
+    # ssl_certificate ... (certbot --nginx -d vn.example.com sets these up)
+    client_max_body_size 200m;
+    location / {
+        proxy_pass http://127.0.0.1:8080;
+        proxy_set_header Host $host;
+        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+        proxy_set_header X-Forwarded-Proto $scheme;
+    }
+}
+```
+
+Note: Docker opens published ports even when `ufw` blocks them, so with `SERVER_BIND=0.0.0.0` port 8080 is public.
