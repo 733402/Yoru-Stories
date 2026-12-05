@@ -1,27 +1,3 @@
 {
-  "series": [
-    {
-      "id": "my-sekai-stories",
-      "title": "My SEKAI Stories",
-      "subtitle": "Scenes made as PNG images",
-      "cover": "covers/my-sekai-stories.png",
-      "color": "#6fa3b3",
-      "chapters": [
-        {
-          "id": "msk-1",
-          "title": "Episode 1",
-          "panels": "panels/episode-1/",
-          "summary": "Upload PNGs to content/panels/episode-1/"
-        },
-        {
-          "id": "msk-2",
-          "title": "Episode 2",
-          "panels": "panels/episode-2/",
-          "requires": [
-            "msk-1"
-          ]
-        }
-      ]
-    }
-  ]
+  "series": []
 }
