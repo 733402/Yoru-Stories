@@ -30,6 +30,7 @@ function play(script: Script, flags: Record<string, string>, picks: number[]): {
 
 let carried: Record<string,string>[] = [{}];
 for (const se of series) for (const ch of se.chapters) {
+  if (!ch.file) { console.log(`${ch.id}: image chapter (${ch.panels}) — skipped`); continue; }
   const script = parseScript(readFileSync(join(root, ch.file), 'utf8'), ch.id, ch.file);
   const next: Record<string,string>[] = [];
   const endings = new Set<string>();

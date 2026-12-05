@@ -10,6 +10,7 @@ import { C, POS_X } from '../ui/theme';
 
 interface Props {
   bg: string | null;
+  panel: string | null;
   chars: Record<string, ShownChar>;
   characters: Record<string, CharacterDef>;
   speakerId?: string;
@@ -22,7 +23,7 @@ function spriteUri(def: CharacterDef | undefined, expr: string): string | null {
   return assetUri(def.sprites[expr]) ?? assetUri(def.sprites.normal) ?? assetUri(Object.values(def.sprites)[0]);
 }
 
-export function Stage({ bg, chars, characters, speakerId, width, height }: Props) {
+export function Stage({ bg, panel, chars, characters, speakerId, width, height }: Props) {
   const bgUri = resolveAsset('backgrounds', bg);
   const anyLive2D = Object.keys(chars).some((id) => usesLive2D(characters[id]));
   const spriteH = height * 0.92;
@@ -61,11 +62,22 @@ export function Stage({ bg, chars, characters, speakerId, width, height }: Props
           </View>
         );
       })}
+
+      {panel && (
+        <View style={[StyleSheet.absoluteFill, styles.panelWrap]} pointerEvents="none">
+          {resolveAsset('panels', panel) ? (
+            <Image source={{ uri: resolveAsset('panels', panel)! }} style={StyleSheet.absoluteFill} contentFit="contain" transition={200} />
+          ) : (
+            <Text style={styles.bgName}>{panel} (not downloaded yet)</Text>
+          )}
+        </View>
+      )}
     </View>
   );
 }
 
 const styles = StyleSheet.create({
+  panelWrap: { backgroundColor: '#000', alignItems: 'center', justifyContent: 'center' },
   bgPlaceholder: { backgroundColor: '#1a1530', alignItems: 'center', justifyContent: 'flex-start', paddingTop: 12 },
   bgName: { color: '#ffffff30', fontSize: 13, letterSpacing: 2 },
   sprite: { position: 'absolute', bottom: 0 },

@@ -42,6 +42,34 @@ Anything not uploaded yet shows a placeholder, so you can write the story first 
 
 `requires` locks a chapter until those chapters are finished. Chapter ids must be unique across all series.
 
+## Image chapters (PNG panels)
+
+A chapter can be just a folder of finished scene images, such as the scenes you make in SEKAI-Stories.
+Each image fills the screen, and tapping goes to the next one.
+
+1. Save each scene as an image and name them in order: `001.png`, `002.png`, `003.png` …
+   (`2.png` comes before `10.png`, but zero-padding is easiest).
+2. Upload them to a folder on the VPS, e.g. `content/panels/episode-1/`.
+3. Point a chapter at the folder in `series.json`:
+   ```json
+   { "id": "msk-1", "title": "Episode 1", "panels": "panels/episode-1/" }
+   ```
+
+To add a new episode, create a new folder and add a chapter line. The app picks it up on its next launch.
+Images are downloaded once and work offline. AUTO, SKIP, LOG, saves and chapter unlocking all work the same.
+
+You can also mix images into a normal `.vn` script (for choices, music, captions):
+
+```text
+@bgm night_quiet
+@panel panels/episode-1/001.png      # full-screen image, waits for a tap
+@panel panels/episode-1/002.png
+Mizuki: (a caption shown over the image)
+@choice
+- Go to the SEKAI -> sekai
+- Stay home -> home
+```
+
 ## Characters (`story/characters.json`)
 
 PNG sprites:

@@ -34,6 +34,7 @@ export function initialState(seriesId: string, chapterId: string, flags: Record<
     chapterId,
     pc: -1,
     bg: null,
+    panel: null,
     bgm: null,
     chars: {},
     speaker: undefined,
@@ -92,7 +93,17 @@ function run(
         return { state: s, se, waitMs: c.ms, lineKey: null };
       case 'bg':
         s.bg = c.key;
+        s.panel = null;
         break;
+      case 'panel':
+        s.panel = c.key;
+        if (!c.key) break;
+        // A panel is a whole scene: show it and wait for a tap.
+        s.pc = pc;
+        s.text = '';
+        s.speaker = undefined;
+        s.backlog = pushLog(s.backlog, { text: '🖼' });
+        return { state: s, se, waitMs: null, lineKey: `${s.chapterId}:${pc}` };
       case 'bgm':
         s.bgm = c.key;
         break;

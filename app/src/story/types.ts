@@ -8,6 +8,7 @@ export type TextSize = 'small' | 'normal' | 'big';
 export type Cmd =
   | { t: 'say'; line: number; speaker?: string; expr?: string; text: string; size: TextSize }
   | { t: 'bg'; line: number; key: string | null }
+  | { t: 'panel'; line: number; key: string | null }
   | { t: 'bgm'; line: number; key: string | null }
   | { t: 'se'; line: number; key: string }
   | { t: 'show'; line: number; char: string; pos: Position; expr?: string }
@@ -53,7 +54,10 @@ export interface CharacterDef {
 export interface ChapterDef {
   id: string;
   title: string;
-  file: string;
+  /** path of a .vn script */
+  file?: string;
+  /** OR a folder of PNG/JPG panels shown in name order, e.g. "panels/ch1/" */
+  panels?: string;
   /** chapter ids that must be completed first */
   requires?: string[];
   summary?: string;
@@ -88,6 +92,8 @@ export interface GameState {
   chapterId: string;
   pc: number;
   bg: string | null;
+  /** full-screen story image (a finished scene, e.g. made in SEKAI-Stories) */
+  panel: string | null;
   bgm: string | null;
   chars: Record<string, ShownChar>;
   speaker?: string;

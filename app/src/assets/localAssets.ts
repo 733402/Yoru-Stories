@@ -80,6 +80,14 @@ export function readText(path: string): string | null {
   return BUNDLED_FILES[path] ?? null;
 }
 
+/** Downloaded image files inside a folder, in natural name order (2.png before 10.png). */
+export function listImages(folder: string): string[] {
+  const prefix = folder.replace(/\/*$/, '/');
+  return Object.keys(loadLocalManifest().files)
+    .filter((p) => p.startsWith(prefix) && /\.(png|jpe?g|webp)$/i.test(p))
+    .sort((a, b) => a.localeCompare(b, undefined, { numeric: true, sensitivity: 'base' }));
+}
+
 export function downloadedStats() {
   const files = Object.values(loadLocalManifest().files);
   return { count: files.length, bytes: files.reduce((a, f) => a + f.size, 0) };

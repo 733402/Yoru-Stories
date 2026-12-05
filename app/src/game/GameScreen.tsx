@@ -224,7 +224,7 @@ export function GameScreen({ start: startInfo, onExit, onStart }: Props) {
   return (
     <View style={{ flex: 1, backgroundColor: '#000' }}>
       <Pressable style={StyleSheet.absoluteFill} onPress={onTap}>
-        <Stage bg={game.bg} chars={game.chars} characters={library.characters} speakerId={speakerDef?.id} width={width} height={height} />
+        <Stage bg={game.bg} panel={game.panel ?? null} chars={game.chars} characters={library.characters} speakerId={speakerDef?.id} width={width} height={height} />
       </Pressable>
 
       {/* toolbar */}

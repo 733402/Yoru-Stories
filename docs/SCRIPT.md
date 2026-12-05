@@ -20,6 +20,7 @@ Mizuki: WAIT. {big}                              # bigger text  ({small} for qui
 | Command | What it does |
 |---|---|
 | `@bg name` / `@bg none` | Change the background. |
+| `@panel path.png` / `@panel none` | Show a full-screen finished scene image and wait for a tap (dialogue after it shows as a caption). |
 | `@bgm name` / `@bgm stop` | Play or stop looping music. |
 | `@se name` | Play a sound effect once (`content/se/name.mp3`). |
 | `@show char pos [expr]` | Show a character. Positions: `farleft left center right farright`. |

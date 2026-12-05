@@ -58,6 +58,9 @@ export function parseScript(src: string, chapterId: string, file = chapterId): S
       const [head, ...rest] = line.slice(1).split(/\s+/);
       const arg = line.slice(1 + head.length).trim();
       switch (head.toLowerCase()) {
+        case 'panel':
+          cmds.push({ t: 'panel', line: n, key: arg && arg !== 'none' ? arg : null });
+          break;
         case 'bg':
           cmds.push({ t: 'bg', line: n, key: arg && arg !== 'none' ? arg : null });
           break;

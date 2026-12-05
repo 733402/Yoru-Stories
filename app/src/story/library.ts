@@ -1,5 +1,5 @@
 // Loads series, chapters and characters from the downloaded assets, falling back to the bundled copy.
-import { readText } from '../assets/localAssets';
+import { listImages, readText } from '../assets/localAssets';
 import { parseScript } from './parser';
 import { CharacterDef, ChapterDef, Library, Script, SeriesDef } from './types';
 
@@ -15,12 +15,21 @@ export function loadLibrary(): Library {
 
 const scriptCache = new Map<string, { src: string; script: Script }>();
 
+/** A chapter made only of images: one panel per tap. */
+function panelScript(chapter: ChapterDef): string {
+  const images = listImages(chapter.panels!);
+  if (!images.length) {
+    throw new Error(`No images in "${chapter.panels}" yet. Upload PNGs to content/${chapter.panels} on your server, then open the app online once.`);
+  }
+  return images.map((p) => `@panel ${p}`).join('\n') + '\n@end\n';
+}
+
 export function loadScript(chapter: ChapterDef): Script {
-  const src = readText(chapter.file);
+  const src = chapter.panels ? panelScript(chapter) : chapter.file ? readText(chapter.file) : null;
   if (src == null) throw new Error(`Story file "${chapter.file}" is not downloaded yet. Connect to the internet once and try again.`);
   const cached = scriptCache.get(chapter.id);
   if (cached && cached.src === src) return cached.script;
-  const script = parseScript(src, chapter.id, chapter.file);
+  const script = parseScript(src, chapter.id, chapter.file ?? chapter.panels);
   scriptCache.set(chapter.id, { src, script });
   return script;
 }

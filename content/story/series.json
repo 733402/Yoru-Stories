@@ -1,6 +1,29 @@
 {
   "series": [
     {
+      "id": "my-sekai-stories",
+      "title": "My SEKAI Stories",
+      "subtitle": "Scenes made as PNG images",
+      "cover": "covers/my-sekai-stories.png",
+      "color": "#6fa3b3",
+      "chapters": [
+        {
+          "id": "msk-1",
+          "title": "Episode 1",
+          "panels": "panels/episode-1/",
+          "summary": "Upload PNGs to content/panels/episode-1/"
+        },
+        {
+          "id": "msk-2",
+          "title": "Episode 2",
+          "panels": "panels/episode-2/",
+          "requires": [
+            "msk-1"
+          ]
+        }
+      ]
+    },
+    {
       "id": "n25-untitled-lullaby",
       "title": "Untitled Lullaby",
       "subtitle": "Nightcord at 25:00 — fan story",
@@ -17,14 +40,18 @@
           "id": "ul-2",
           "title": "Ch.2  The Melody in the Empty SEKAI",
           "file": "story/n25/ul-2.vn",
-          "requires": ["ul-1"],
+          "requires": [
+            "ul-1"
+          ],
           "summary": "Kanade follows the melody somewhere no one should be."
         },
         {
           "id": "ul-3",
           "title": "Ch.3  Lullaby",
           "file": "story/n25/ul-3.vn",
-          "requires": ["ul-2"],
+          "requires": [
+            "ul-2"
+          ],
           "summary": "The song needs an ending. So does the night."
         }
       ]
